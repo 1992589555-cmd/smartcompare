@@ -77,8 +77,10 @@ npm run build
 仓库已配置 `.github/workflows/deploy-pages.yml`：
 
 - 推送到 `main` 分支（或在 Actions 页面手动 `workflow_dispatch`）触发；
-- `build` 任务：检出代码 → 安装 Node 20 → `npm run build` → `actions/configure-pages`（首次自动开启 Pages）→ 上传 `dist/` 产物；
+- `build` 任务：检出代码 → 安装 Node 20 → `npm run build` → `actions/configure-pages` → 上传 `dist/` 产物；
 - `deploy` 任务：`actions/deploy-pages` 发布到 `github-pages` 环境，并在运行摘要中输出页面地址。
+
+**前置设置**：仓库 `Settings → Pages → Build and deployment → Source` 需为 **GitHub Actions**（本仓库已开启）。注：`GITHUB_TOKEN` 不能代替人工首次创建 Pages 站点，因此不在工作流里自动开启；若在全新仓库复刻，请先到 Settings → Pages 把 Source 选为 GitHub Actions 再推送。
 
 首次部署完成后，站点地址为：<https://1992589555-cmd.github.io/smartcompare/>
 

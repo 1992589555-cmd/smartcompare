@@ -32,10 +32,8 @@ jobs:
       - name: Build (校验引用并产出 dist/)
         run: npm run build
 
-      - name: Configure GitHub Pages (首次自动开启 Pages)
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
