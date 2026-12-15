@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="智比价 SmartCompare 是一款智能跨平台比价网站。输入商品关键词，自动检索各平台相关款式；选定品牌商品后汇总平台券与店铺券，按券后到手价对比京东、天猫、淘宝、拼多多、苏宁易购、唯品会，直达更划算的购买链接。">
+  <meta name="theme-color" content="#F7F5EF">
+  <title>智比价 SmartCompare · 搜出全网券后低价</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/img/sony-xm5.jpg" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ============ 顶部导航 ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="智比价 SmartCompare 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+            <rect width="40" height="40" rx="12" fill="#143D2B"/>
+            <path d="M11.5 12.2 20 20.8l8.5-8.6M20 20.8V29.5M13.2 21.8h13.6M13.2 25.6h13.6" stroke="#DDF279" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">智比价<span class="brand-dot">.</span></span>
+        <span class="brand-sub">SMARTCOMPARE</span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a class="nav-link is-active" href="#top">首页</a>
+        <a class="nav-link" href="#how">比价流程</a>
+        <a class="nav-link" href="#deals">今日好价</a>
+        <button class="nav-link nav-btn" type="button" data-open-favorites>我的关注</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="fav-trigger" type="button" data-open-favorites aria-label="查看我的关注">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5.4 5.4 0 0 0-7.6 0L12 6.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 22l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z"/></svg>
+          <span class="fav-label">关注</span>
+          <span class="fav-count" data-fav-count hidden>0</span>
+        </button>
+        <button class="btn btn-primary header-cta" type="button" data-focus-search>
+          开始比价
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航" hidden>
+      <a href="#top">首页</a>
+      <a href="#how">比价流程</a>
+      <a href="#deals">今日好价</a>
+      <button type="button" data-open-favorites>我的关注</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <noscript>
+      <p style="margin:16px 28px 0;padding:12px 16px;border-radius:12px;background:#FFF3EC;color:#8B3A15;font-size:14px;">商品检索、券后比价与关注列表需要开启 JavaScript 才能使用，请启用后刷新页面。</p>
+    </noscript>
+
+    <!-- ============ 首屏 Hero ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span class="live-dot" aria-hidden="true"></span>AI 智能比价 · 已聚合 6 大平台 · 自动领券</p>
+
+          <h1 class="hero-title" id="hero-title">
+            同一件好物，<br>
+            <span class="hl-wrap">
+              <span class="hl">不花冤枉钱。</span>
+              <svg class="hl-stroke" viewBox="0 0 360 22" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M5 14.5C52 6.5 118 4.5 180 7.5c58 2.8 112 1.6 174-2.6" fill="none" stroke="#FF7A45" stroke-width="8" stroke-linecap="round"/>
+              </svg>
+              <svg class="hl-spark" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M20 2c1 9.4 8.6 17 18 18-9.4 1-17 8.6-18 18-1-9.4-8.6-17-18-18 9.4-1 17-8.6 18-18Z" fill="#FF7A45"/>
+              </svg>
+            </span>
+          </h1>
+
+          <p class="hero-lead">输入想买的商品，智比价先在各大平台搜出相关品牌与款式；选定你要的那一款，再去各平台把券领完，把券后价摊开比——最低价在哪、能省多少，一眼看清。</p>
+
+          <form class="search-box" id="searchForm" role="search" novalidate>
+            <label class="sr-only" for="searchInput">输入商品关键词</label>
+            <span class="search-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.3-3.3"/></svg>
+            </span>
+            <input id="searchInput" name="q" type="search" autocomplete="off" placeholder="搜索商品，如：雪地靴、降噪耳机" maxlength="40" aria-describedby="searchHint">
+            <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索词" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+            <button class="search-submit" type="submit">
+              <span>开始比价</span>
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+          <p class="search-hint" id="searchHint" role="alert" hidden>先输入一个商品关键词，例如「雪地靴」</p>
+
+          <div class="hot-row" aria-label="热门搜索">
+            <span class="hot-label">大家都在搜</span>
+            <button class="hot-chip" type="button" data-hot="雪地靴">雪地靴</button>
+            <button class="hot-chip" type="button" data-hot="降噪耳机">降噪耳机</button>
+            <button class="hot-chip" type="button" data-hot="咖啡机">咖啡机</button>
+            <button class="hot-chip" type="button" data-hot="粉底液">粉底液</button>
+            <button class="hot-chip" type="button" data-hot="跑鞋">跑鞋</button>
+            <button class="hot-chip" type="button" data-hot="通勤">通勤好物</button>
+          </div>
+
+          <div class="hero-trust">
+            <div class="platform-stack" aria-hidden="true">
+              <span style="--pc:#D9271C">京</span>
+              <span style="--pc:#FF5000">猫</span>
+              <span style="--pc:#FF7A1A">淘</span>
+              <span style="--pc:#E02E24">拼</span>
+              <span style="--pc:#2F6BE0">苏</span>
+              <span style="--pc:#F10180">唯</span>
+            </div>
+            <p><strong>6 大平台，一次搜完</strong><span>不用注册登录，最低价直接标出来</span></p>
+          </div>
+        </div>
+
+        <div class="hero-stage" aria-label="比价结果预览">
+          <div class="stage-blob" aria-hidden="true"></div>
+          <div class="stage-ring" aria-hidden="true"></div>
+
+          <div class="stage-ticket" aria-hidden="true">
+            <span class="ticket-label">本次比价</span>
+            <strong>省下 ¥120</strong>
+            <span class="ticket-sub">约等于 4 杯拿铁</span>
+          </div>
+
+          <div class="preview-card" id="previewCard"></div>
+
+          <div class="float-chip chip-save" aria-hidden="true">
+            <span class="chip-ico">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </span>
+            <span><small>比均价省</small><strong>¥120</strong></span>
+          </div>
+
+          <div class="float-chip chip-low" aria-hidden="true">
+            <span class="chip-ico chip-ico--orange">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10Z"/></svg>
+            </span>
+            <span><strong>30 天低价</strong><small>现在入手更划算</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 平台滚动条 ============ -->
+    <section class="platform-strip" aria-label="已聚合的电商平台">
+      <div class="strip-track">
+        <div class="strip-group">
+          <span class="strip-item"><i style="--pc:#D9271C"></i>京东</span>
+          <span class="strip-sep" aria-hidden="true">✦</span>
+          <span class="strip-item"><i style="--pc:#FF5000"></i>天猫</span>
+          <span class="strip-sep" aria-hidden="true">✦</span>
+          <span class="strip-item"><i style="--pc:#FF7A1A"></i>淘宝</span>
+          <span class="strip-sep" aria-hidden="true">✦</span>
+          <span class="strip-item"><i style="--pc:#E02E24"></i>拼多多</span>
+          <span class="strip-sep" aria-hidden="true">✦</span>
+          <span class="strip-item"><i style="--pc:#2F6BE0"></i>苏宁易购</span>
+          <span class="strip-sep" aria-hidden="true">✦</span>
+          <span class="strip-item"><i style="--pc:#F10180"></i>唯品会</span>
+          <span class="strip-sep" aria-hidden="true">✦</span>
+        </div>
+        <div class="strip-group" aria-hidden="true">
+          <span class="strip-item"><i style="--pc:#D9271C"></i>京东</span>
+          <span class="strip-sep">✦</span>
+          <span class="strip-item"><i style="--pc:#FF5000"></i>天猫</span>
+          <span class="strip-sep">✦</span>
+          <span class="strip-item"><i style="--pc:#FF7A1A"></i>淘宝</span>
+          <span class="strip-sep">✦</span>
+          <span class="strip-item"><i style="--pc:#E02E24"></i>拼多多</span>
+          <span class="strip-sep">✦</span>
+          <span class="strip-item"><i style="--pc:#2F6BE0"></i>苏宁易购</span>
+          <span class="strip-sep">✦</span>
+          <span class="strip-item"><i style="--pc:#F10180"></i>唯品会</span>
+          <span class="strip-sep">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 比价流程 ============ -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="how-panel reveal">
+          <div class="how-glow" aria-hidden="true"></div>
+          <div class="section-head how-head">
+            <div>
+              <p class="eyebrow eyebrow-light">HOW IT WORKS</p>
+              <h2 class="section-title" id="how-title">三步，把价格看明白。</h2>
+            </div>
+            <p class="section-desc">同一件商品，在不同平台可能差出好几百。智比价把“搜款式 → 选商品 → 领券比价”压缩成三步，把省下来的钱留给生活。</p>
+          </div>
+
+          <div class="steps">
+            <article class="step">
+              <div class="step-top"><span class="step-no">01</span><span class="step-tag">SEARCH</span></div>
+              <div class="step-visual sv-search" aria-hidden="true">
+                <div class="sv-input">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.3-3.3"/></svg>
+                  <span>雪地靴</span>
+                  <i class="sv-caret"></i>
+                </div>
+              </div>
+              <h3>说出你想买的</h3>
+              <p>输入商品名、品类词或日常说法，比如“雪地靴”“降噪耳机”“粉底液”，智比价先去各大平台搜出相关品牌与款式，全部列出来。</p>
+            </article>
+
+            <article class="step">
+              <div class="step-top"><span class="step-no">02</span><span class="step-tag">PICK</span></div>
+              <div class="step-visual sv-cats" aria-hidden="true">
+                <span class="sv-cat is-on">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>
+                  UGG
+                </span>
+                <span class="sv-cat">骆驼</span>
+                <span class="sv-cat">回力</span>
+              </div>
+              <h3>挑中你要的那一款</h3>
+              <p>先浏览各平台检索到的品牌、型号与券后起价，选定你真正想买的那一款——先选款，再比价，结果才够准。</p>
+            </article>
+
+            <article class="step">
+              <div class="step-top"><span class="step-no">03</span><span class="step-tag">COUPON</span></div>
+              <div class="step-visual sv-bars" aria-hidden="true">
+                <div class="sv-bar-row">
+                  <span class="sv-bar-name">拼多多</span>
+                  <span class="sv-bar-track"><i style="width:100%"></i></span>
+                  <span class="sv-bar-val is-best">¥949</span>
+                </div>
+                <div class="sv-bar-row">
+                  <span class="sv-bar-name">京东</span>
+                  <span class="sv-bar-track"><i style="width:66%"></i></span>
+                  <span class="sv-bar-val">¥999</span>
+                </div>
+                <div class="sv-bar-row">
+                  <span class="sv-bar-name">天猫</span>
+                  <span class="sv-bar-track"><i style="width:58%"></i></span>
+                  <span class="sv-bar-val">¥1,049</span>
+                </div>
+              </div>
+              <h3>领完券，再比到手价</h3>
+              <p>选定商品后，自动汇总各平台可叠加的平台券与店铺券，按券后到手价从低到高排好，最低价一键直达领券链接。</p>
+            </article>
+          </div>
+
+          <div class="how-foot">
+            <p><span class="live-dot live-dot--lime" aria-hidden="true"></span>先搜款式、再选商品、后领券比价——三步拿到更划算的链接。</p>
+            <button class="text-link text-link--light" type="button" data-focus-search>
+              现在去比个价
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 今日好价 + 商品卡片 ============ -->
+    <section class="deals" id="deals" aria-labelledby="deals-title">
+      <div class="container">
+        <div class="section-head deals-head reveal">
+          <div>
+            <p class="eyebrow">TODAY'S PICKS</p>
+            <h2 class="section-title" id="deals-title">全网价格，摊开给你看。</h2>
+            <p class="section-desc">搜索任意商品，先看各平台检索到的相关款式；选定一款后，自动汇总平台券与店铺券，把券后到手价从低到高排给你。</p>
+          </div>
+          <div class="deals-count" aria-hidden="true">
+            <strong id="totalCount">36</strong>
+            <span>款好物<br>正在比价</span>
+          </div>
+        </div>
+
+        <div class="category-tabs reveal" id="categoryTabs" role="group" aria-label="按商品类目筛选"></div>
+
+        <div class="toolbar">
+          <div class="result-summary" id="resultSummary" aria-live="polite"></div>
+          <div class="sort-control">
+            <label for="sortSelect">排序</label>
+            <div class="select-wrap">
+              <select id="sortSelect">
+                <option value="recommended">综合推荐</option>
+                <option value="price-asc">券后价从低到高</option>
+                <option value="saving-desc">省钱最多</option>
+                <option value="rating-desc">好评优先</option>
+              </select>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-illus" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="120" height="120" fill="none">
+              <circle cx="60" cy="60" r="54" fill="#F0F3E6"/>
+              <rect x="34" y="40" width="46" height="38" rx="8" fill="#FFFFFF" stroke="#143D2B" stroke-width="3"/>
+              <path d="M34 52h46" stroke="#143D2B" stroke-width="3"/>
+              <circle cx="76" cy="76" r="17" fill="#DDF279" stroke="#143D2B" stroke-width="3.5"/>
+              <path d="m89 89 11 11" stroke="#143D2B" stroke-width="4" stroke-linecap="round"/>
+              <path d="M70 74c1.5 2 4.5 2 6 0M77 74c1.5 2 4.5 2 6 0" stroke="#143D2B" stroke-width="2.4" stroke-linecap="round" transform="translate(-3 -1)"/>
+            </svg>
+          </div>
+          <h3>没有找到匹配的好物</h3>
+          <p id="emptyText">换个关键词试试，或者看看全部好价。</p>
+          <div class="empty-actions">
+            <button class="btn btn-primary" type="button" data-focus-search>重新搜索</button>
+            <button class="btn btn-ghost" type="button" id="emptyReset">查看全部好价</button>
+          </div>
+        </div>
+
+        <p class="deals-note">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>
+          演示版：已收录商品、标有「模拟检索」的结果、价格与优惠券均为本地模拟数据，实际售价、券后到手价与库存请以各电商平台结算页为准。
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 底部 CTA ============ -->
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="container">
+        <div class="closing-card reveal">
+          <div class="closing-deco closing-deco--1" aria-hidden="true"></div>
+          <div class="closing-deco closing-deco--2" aria-hidden="true"></div>
+          <span class="closing-yen" aria-hidden="true">¥</span>
+          <div class="closing-copy">
+            <p class="eyebrow eyebrow-dark">SMART SHOPPING</p>
+            <h2 id="closing-title">下一次下单前，<br>先来智比价搜一搜。</h2>
+            <p>同样的好物，领完券换个平台，可能就省下一杯咖啡钱。</p>
+          </div>
+          <button class="btn btn-primary btn-lg" type="button" data-focus-search>
+            开始比价
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="智比价 SmartCompare 首页">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+                <rect width="40" height="40" rx="12" fill="#143D2B"/>
+                <path d="M11.5 12.2 20 20.8l8.5-8.6M20 20.8V29.5M13.2 21.8h13.6M13.2 25.6h13.6" stroke="#DDF279" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="brand-name">智比价<span class="brand-dot">.</span></span>
+            <span class="brand-sub">SMARTCOMPARE</span>
+          </a>
+          <p>先比价，再下单。<br>让每一分钱都花得明明白白。</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>比价服务</h3>
+          <button type="button" data-focus-search>全网比价</button>
+          <a href="#deals">今日好价</a>
+          <button type="button" data-open-favorites>我的关注</button>
+          <a href="#how">比价流程</a>
+        </div>
+
+        <div class="footer-col">
+          <h3>热门类目</h3>
+          <button type="button" data-footer-category="数码影音">数码影音</button>
+          <button type="button" data-footer-category="家用电器">家用电器</button>
+          <button type="button" data-footer-category="运动户外">运动户外</button>
+          <button type="button" data-footer-category="美妆个护">美妆个护</button>
+        </div>
+
+        <div class="footer-col">
+          <h3>关于智比价</h3>
+          <a href="#how">我们如何比价</a>
+          <a href="#deals-note">数据说明</a>
+          <span class="footer-muted">演示原型 v0.1</span>
+          <span class="footer-muted">更新于 2026.12</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom" id="deals-note">
+        <p>© 2026 智比价 SmartCompare · 让每一分钱都花得明白</p>
+        <p class="footer-disclaimer">本页面为产品原型演示，已收录商品、标有「模拟检索」的结果、商品价格、券后价、优惠与评价均为示例或本地模拟数据，不代表各平台实时售价，也不构成购买建议；商品图片来自 Unsplash 与 AI 生成示意图，模拟检索结果使用程序化品类插画，仅作展示用途。实际价格、优惠与库存请以各电商平台结算页为准。</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ 券后比价详情弹窗 ============ -->
+  <div class="modal-layer" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareTitle" aria-describedby="compareSub" hidden>
+    <div class="modal-backdrop" data-close-compare></div>
+    <div class="modal-panel compare-panel" role="document">
+      <button class="modal-close" type="button" data-close-compare aria-label="关闭券后比价">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div id="compareBody"></div>
+    </div>
+  </div>
+
+  <!-- ============ 我的关注抽屉 ============ -->
+  <div class="drawer-layer" id="favoritesLayer" hidden>
+    <div class="drawer-backdrop" data-close-favorites></div>
+    <aside class="favorites-drawer" role="dialog" aria-modal="true" aria-labelledby="favTitle">
+      <div class="drawer-head">
+        <div>
+          <p class="eyebrow">SAVED FOR LATER</p>
+          <h2 id="favTitle">我的关注</h2>
+          <p class="drawer-sub">把心仪好物放进这里，随时回来看看价格。</p>
+        </div>
+        <button class="modal-close modal-close--static" type="button" data-close-favorites aria-label="关闭我的关注">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="fav-list" id="favList"></div>
+    </aside>
+  </div>
+
+  <!-- ============ 轻提示 ============ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部" hidden>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
